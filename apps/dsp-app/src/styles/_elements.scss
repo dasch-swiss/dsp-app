@@ -70,8 +70,12 @@ a {
 
 // --------------------------------------
 
-
 // resource
+
+// "Add existing property": wide enough for each property's second line (type, classes using it, name).
+.mat-mdc-menu-panel.existing-properties {
+  max-width: 420px;
+}
 
 // file representation menu styling
 .representation-menu {
@@ -121,9 +125,9 @@ a {
   --mat-snack-bar-button-color: rgb(255, 255, 255) !important;
 }
 
-// Data tab tour (DEV-7545): the spotlight's overlay pane sits over the control it highlights, which
-// must stay clickable. The pane lives in the CDK overlay container, outside the component's styles.
-.cdk-overlay-pane.data-tab-tour-spotlight-pane {
+// Feature tours: the spotlight's overlay pane sits over the control it highlights, which must stay
+// clickable. The pane lives in the CDK overlay container, outside the component's styles.
+.cdk-overlay-pane.feature-tour-spotlight-pane {
   pointer-events: none;
 }
 
