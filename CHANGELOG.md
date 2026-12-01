@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.3.1](https://github.com/dasch-swiss/dsp-app/compare/v14.3.0...v14.3.1) (2026-12-01)
+
+
+### Maintenances
+
+* **open-api:** bump dsp-api spec v41.0.0-2-g3d4a075 → v41.1.0 ([#3648](https://github.com/dasch-swiss/dsp-app/issues/3648)) ([d45bf52](https://github.com/dasch-swiss/dsp-app/commit/d45bf520d1aa886fe95cfb8277d0d7cf5b1315a7))
+
 ## [14.3.0](https://github.com/dasch-swiss/dsp-app/compare/v14.2.0...v14.3.0) (2026-11-30)
 
 
