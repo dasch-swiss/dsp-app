@@ -1,5 +1,8 @@
 # DaSCH Applications and Libraries Monorepo
 
+> [!IMPORTANT]
+> **This repository has moved.** Since 2026-12-02 the app and `dsp-js` live in [dsp-api](https://github.com/dasch-swiss/dsp-api) under [`frontend/`](https://github.com/dasch-swiss/dsp-api/tree/main/frontend), with their full history and release tags (`dsp-app-v*`, `dsp-js-v*`). Open issues and pull requests there. This repository is read-only and will be archived.
+
 [![Github](https://img.shields.io/github/v/tag/dasch-swiss/dsp-app?include_prereleases&label=Github%20tag)](https://github.com/dasch-swiss/dsp-app)
 [![Docker](https://img.shields.io/docker/v/daschswiss/dsp-app?label=Docker%20image)](https://hub.docker.com/r/daschswiss/dsp-app)
 [![CI](https://github.com/dasch-swiss/dsp-app/workflows/CI/badge.svg)](https://github.com/dasch-swiss/dsp-app/actions?query=workflow%3ACI)
