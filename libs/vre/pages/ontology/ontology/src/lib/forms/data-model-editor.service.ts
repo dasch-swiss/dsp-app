@@ -1,4 +1,4 @@
-import { createEnvironmentInjector, EnvironmentInjector, inject, Injectable } from '@angular/core';
+import { createEnvironmentInjector, EnvironmentInjector, ErrorHandler, inject, Injectable } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {
@@ -98,6 +98,7 @@ export class DataModelEditorService implements DataModelEditor {
   private readonly _api = inject<KnoraApiConnection>(DspApiConnectionToken);
   private readonly _notification = inject(NotificationService);
   private readonly _snackBar = inject(MatSnackBar);
+  private readonly _errorHandler = inject(ErrorHandler);
   /**
    * Cardinality saves, one after another: each reads the data model as the one before left it, since the API turns a
    * change made from an older reading away as made by another user.
@@ -607,12 +608,17 @@ export class DataModelEditorService implements DataModelEditor {
           take(1),
           switchMap(ontology => {
             // The class's own properties, as the API replaces them all, and this one with its new cardinality. An
-            // inherited one becomes the class's own then, as a subclass may hold a property more strictly.
+            // inherited one becomes the class's own then, as a subclass may hold a property more strictly. Link value
+            // properties are left out: the API refuses them in this request and adds each one with its link property.
             const list = ontology!.classes[classIri].propertiesList;
             const target = list.find(property => property.propertyIndex === propertyIri);
             const previous = target?.cardinality;
             if (!target || previous === undefined) return of(false);
-            const own = list.filter(property => !property.isInherited || property === target);
+            const own = list.filter(
+              property =>
+                (!property.isInherited || property === target) &&
+                !ontology!.properties[property.propertyIndex]?.isLinkValueProperty
+            );
             if (previous === cardinality) return of(true);
             // In the language the app shows, as the rows behind show them.
             const stringify = new StringifyStringLiteralPipe(this._localization);
@@ -691,11 +697,21 @@ export class DataModelEditorService implements DataModelEditor {
       .subscribe(saved => saved && this._project.reloadProject());
   }
 
-  /** Whether a write went through: false on the API's error, whose message the app shows already. */
+  /**
+   * Whether a write went through: false on the API's error, which is handed to the app's error handler to show the
+   * API's reason, since an error caught here never reaches it on its own.
+   */
   private _saved(write: Observable<unknown>): Observable<boolean> {
     return write.pipe(
-      map(response => !(response instanceof ApiResponseError)),
-      catchError(() => of(false))
+      map(response => {
+        if (!(response instanceof ApiResponseError)) return true;
+        this._errorHandler.handleError(response);
+        return false;
+      }),
+      catchError(error => {
+        this._errorHandler.handleError(error);
+        return of(false);
+      })
     );
   }
 
